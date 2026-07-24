@@ -1,0 +1,33 @@
+# Environment and secrets
+.env
+.env.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Cache and generated data
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local installers and binaries (not part of the project)
+*.exe
+
+# Source files already captured into raw/
+Week_1_Session_1_Note.pdf
+
+# Local notes / tooling (optional personal files)
+AI Tools and steps.txt
