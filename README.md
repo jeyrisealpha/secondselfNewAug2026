@@ -2,7 +2,7 @@
 
 Capture anything → AI organizes it (PARA) → auto-links related notes → interactive knowledge graph → ask questions in plain English.
 
-> **Status:** Phase 1 complete — capture pipeline ready. See [implementation-plan.md](./doc/implementation-plan.md) for build phases.
+> **Status:** Phase 2 complete — auto-classification ready. See [implementation-plan.md](./implementation-plan.md) for build phases.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ python -c "import config; print('Config OK')"
 raw/          # Raw captures (timestamp + UUID)
 wiki/         # Organized notes (PARA categories)
 capture.py    # Phase 1 — one-command capture
-classify.py   # Phase 2 — coming soon
+classify.py   # Phase 2 — PARA auto-classification
 link.py       # Phase 3 — coming soon
 build_graph.py
 ask.py
@@ -45,12 +45,21 @@ python capture.py --url "https://docs.groq.com"
 python capture.py --file "path\\to\\document.pdf"
 ```
 
+## Classify (Phase 2)
+
+```bash
+python classify.py --all
+python classify.py --file raw/20260724_152006_6c23b99e-1072-4e9f-8805-dc44ef1f3aba.md
+```
+
+Requires `GROQ_API_KEY` in `.env`.
+
 ## Documentation
 
-- [PROBLEM_STATEMENT.md](./doc/PROBLEM_STATEMENT.md) — What we're building
-- [architecture.md](./doc/architecture.md) — System design
-- [implementation-plan.md](./doc/implementation-plan.md) — Phase-wise build guide
-- [edge-case.md](./doc/edge-case.md) — Edge cases and mitigations
+- [PROBLEM_STATEMENT.md](./PROBLEM_STATEMENT.md) — What we're building
+- [architecture.md](./architecture.md) — System design
+- [implementation-plan.md](./implementation-plan.md) — Phase-wise build guide
+- [edge-case.md](./edge-case.md) — Edge cases and mitigations
 
 ## License
 
