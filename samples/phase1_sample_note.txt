@@ -1,0 +1,5 @@
+SecondSelf Phase 1 capture sample
+=================================
+This file exercises the --file capture path for text documents.
+PARA categories used later: Projects, Areas, Resources, Archives.
+Key pipeline: capture → classify → link → graph → ask.

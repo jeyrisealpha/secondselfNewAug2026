@@ -1,17 +1,18 @@
 """Phase 0 verification: config import and optional Groq API check."""
 
+from __future__ import annotations
+
 import os
 import sys
 from pathlib import Path
 
-# Allow running from project root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import config  # noqa: E402
 
 
 def check_directories() -> list[str]:
-    errors = []
+    errors: list[str] = []
     for d in [config.RAW_DIR, config.WIKI_DIR]:
         if not d.is_dir():
             errors.append(f"Missing directory: {d}")
@@ -38,7 +39,7 @@ def check_groq() -> tuple[bool, str]:
             messages=[{"role": "user", "content": "Reply with exactly: OK"}],
             max_tokens=10,
         )
-        text = response.choices[0].message.content.strip()
+        text = (response.choices[0].message.content or "").strip()
         return True, f"Groq API OK — model responded: {text!r}"
     except Exception as e:
         return False, f"Groq API check failed: {e}"

@@ -50,7 +50,9 @@ def format_filename_timestamp(dt: datetime | None = None) -> str:
     return value.strftime("%Y%m%d_%H%M%S")
 
 
-def generate_filename(capture_id: str, extension: str, captured_at: datetime | None = None) -> Path:
+def generate_filename(
+    capture_id: str, extension: str, captured_at: datetime | None = None
+) -> Path:
     ext = extension if extension.startswith(".") else f".{extension}"
     timestamp = format_filename_timestamp(captured_at)
     return RAW_DIR / f"{timestamp}_{capture_id}{ext}"
@@ -89,10 +91,14 @@ def build_metadata(
     return metadata
 
 
-def save_capture(content: str, metadata: dict[str, Any], extension: str = ".md") -> CaptureRecord:
+def save_capture(
+    content: str, metadata: dict[str, Any], extension: str = ".md"
+) -> CaptureRecord:
     ensure_raw_dir()
     capture_id = metadata.get("id") or generate_id()
-    captured_at = datetime.strptime(metadata["captured_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+    captured_at = datetime.strptime(metadata["captured_at"], "%Y-%m-%dT%H:%M:%SZ").replace(
+        tzinfo=UTC
+    )
 
     metadata = {**metadata, "id": capture_id}
     path = unique_capture_path(generate_filename(capture_id, extension, captured_at))
@@ -136,7 +142,9 @@ def fetch_url_content(url: str) -> tuple[str, str | None]:
         )
         response.raise_for_status()
         html = response.text
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
+        title_match = re.search(
+            r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL
+        )
         title = title_match.group(1).strip() if title_match else None
         if title:
             title = re.sub(r"\s+", " ", title)
@@ -219,7 +227,11 @@ def capture_url(url: str, label: str | None = None) -> CaptureRecord:
         original_filename=None,
         url=cleaned,
         label=label,
-        page_title=title_or_error if title_or_error and not str(title_or_error).startswith("Fetch failed") else None,
+        page_title=(
+            title_or_error
+            if title_or_error and not str(title_or_error).startswith("Fetch failed")
+            else None
+        ),
     )
     return save_capture("\n".join(body_lines).strip() + "\n", metadata, extension=".md")
 
@@ -239,7 +251,9 @@ def capture_file(path: str | Path) -> CaptureRecord:
     stored_path: Path | None = None
 
     if suffix not in TEXT_EXTENSIONS:
-        stored_path = unique_capture_path(generate_filename(capture_id, suffix, captured_at))
+        stored_path = unique_capture_path(
+            generate_filename(capture_id, suffix, captured_at)
+        )
         shutil.copy2(source_path, stored_path)
 
     body = build_file_body(source_path, stored_path)
@@ -268,7 +282,9 @@ def capture(content_type: str, content: str | Path) -> CaptureRecord:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Capture a note, URL, or file into raw/")
+    parser = argparse.ArgumentParser(
+        description="Capture a note, URL, or file into raw/"
+    )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--note", type=str, help="Capture a text note")
     group.add_argument("--url", type=str, help="Capture a URL")

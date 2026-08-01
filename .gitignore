@@ -11,23 +11,25 @@ __pycache__/
 dist/
 build/
 
-# Cache and generated data
+# Cache
 .cache/
 
-# IDE
+# IDE / editor scratch
 .vscode/
 .idea/
 *.swp
+Untitled
+**/Untitled
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Local installers and binaries (not part of the project)
+# Local installers and binaries (not part of the app)
 *.exe
+Antigravity-x64.exe
 
-# Source files already captured into raw/
-Week_1_Session_1_Note.pdf
-
-# Local notes / tooling (optional personal files)
+# Optional local notes
 AI Tools and steps.txt
+classify_run_output.txt
+*.log

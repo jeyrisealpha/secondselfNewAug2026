@@ -31,12 +31,12 @@
 
 ### Tasks
 
-- [ ] **0.1** Initialize project directory structure
-- [ ] **0.2** Create `requirements.txt` with all core dependencies
-- [ ] **0.3** Create `config.py` with shared paths and constants
-- [ ] **0.4** Create `.env.example` and `.gitignore`
-- [ ] **0.5** Create empty data directories with placeholder files
-- [ ] **0.6** Set up Python virtual environment and install deps
+- [x] **0.1** Initialize project directory structure
+- [x] **0.2** Create `requirements.txt` with all core dependencies
+- [x] **0.3** Create `config.py` with shared paths and constants
+- [x] **0.4** Create `.env.example` and `.gitignore`
+- [x] **0.5** Create empty data directories with placeholder files
+- [x] **0.6** Set up Python virtual environment and install deps
 - [ ] **0.7** Obtain and configure Groq API key
 - [ ] **0.8** Verify environment with a hello-world Groq call
 
@@ -110,10 +110,10 @@ copy .env.example .env
 
 ### Acceptance Criteria
 
-- [ ] All directories exist (`raw/`, `wiki/{Projects,Areas,Resources,Archives}/`)
-- [ ] `pip install -r requirements.txt` succeeds without errors
+- [x] All directories exist (`raw/`, `wiki/{Projects,Areas,Resources,Archives}/`)
+- [x] `pip install -r requirements.txt` succeeds without errors
 - [ ] `.env` contains valid `GROQ_API_KEY` (not committed)
-- [ ] `config.py` imports cleanly: `python -c "import config"`
+- [x] `config.py` imports cleanly: `python -c "import config"`
 
 ### Exit Gate
 
@@ -130,13 +130,13 @@ Phase 0 is done when the repo structure exists, dependencies install, and the Gr
 
 ### Tasks
 
-- [ ] **1.1** Define `CaptureRecord` dataclass (id, timestamp, source_type, path)
-- [ ] **1.2** Implement `capture_note(text)` — save plain text
-- [ ] **1.3** Implement `capture_url(url)` — save URL + optional fetched metadata
-- [ ] **1.4** Implement `capture_file(path)` — copy file with metadata wrapper
-- [ ] **1.5** Implement unified CLI with `argparse` (`--note`, `--url`, `--file`)
-- [ ] **1.6** Add YAML frontmatter to every capture file
-- [ ] **1.7** Capture 10+ real items from your own scattered information
+- [x] **1.1** Define `CaptureRecord` dataclass (id, timestamp, source_type, path)
+- [x] **1.2** Implement `capture_note(text)` — save plain text
+- [x] **1.3** Implement `capture_url(url)` — save URL + optional fetched metadata
+- [x] **1.4** Implement `capture_file(path)` — copy file with metadata wrapper
+- [x] **1.5** Implement unified CLI with `argparse` (`--note`, `--url`, `--file`)
+- [x] **1.6** Add YAML frontmatter to every capture file
+- [x] **1.7** Capture 10+ real items from your own scattered information
 
 ### File to Create
 
@@ -180,17 +180,17 @@ python capture.py --file "C:\Users\me\Documents\research.pdf"
 ### Test Checklist (Real Data)
 
 Capture at least 10 items mixing:
-- [ ] 4+ text notes (ideas, todos, reflections)
-- [ ] 3+ URLs (articles, docs, bookmarks)
-- [ ] 2+ files (PDF, image, or text file)
+- [x] 4+ text notes (ideas, todos, reflections)
+- [x] 3+ URLs (articles, docs, bookmarks)
+- [x] 2+ files (PDF, image, or text file)
 
 ### Acceptance Criteria
 
-- [ ] `raw/` and `wiki/` folder structure exists
-- [ ] One command captures a note, a link, AND a file
-- [ ] Every capture has a timestamp + unique ID in frontmatter
-- [ ] 10+ real items in `raw/` (not lorem ipsum test data)
-- [ ] Re-running capture never overwrites existing files (new UUID each time)
+- [x] `raw/` and `wiki/` folder structure exists
+- [x] One command captures a note, a link, AND a file
+- [x] Every capture has a timestamp + unique ID in frontmatter
+- [x] 10+ real items in `raw/` (not lorem ipsum test data)
+- [x] Re-running capture never overwrites existing files (new UUID each time)
 
 ### Exit Gate
 
